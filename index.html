@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AstroPets — Task 2 (GSAP)</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- GSAP + ScrollTrigger (CDN) -->
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+    ></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <!-- Starfield canvas (must be BEFORE other bg layers so z-index stacking is correct) -->
+    <canvas id="starfield" aria-hidden="true"></canvas>
+
+    <!-- Decorative layered background -->
+    <div class="bg-layer bg1"></div>
+    <div class="bg-layer bg2"></div>
+    <div class="bg-layer bg-stars"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-inner">
+        <div class="logo">🚀 AstroPets</div>
+        <ul class="nav-links">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#story">Story</a></li>
+          <li><a href="#join">Join</a></li>
+          <!-- Login shown as small ghost button; it's also .btn so hover pulse works -->
+          <li><a href="#login" class="btn ghost nav-login">Login</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <header id="hero" class="section hero">
+      <div class="container">
+        <h1 class="headline">Companionship <span>Beyond Earth</span></h1>
+        <p class="sub">
+          AI-powered pets for space travelers and dreamers. Built to comfort,
+          learn, and play — even in zero-G.
+        </p>
+        <div class="cta-row">
+          <button class="btn primary" data-scroll="#features">
+            Explore Features
+          </button>
+          <button class="btn ghost" data-scroll="#join">
+            Join the Mission
+          </button>
+        </div>
+
+        <!-- Planet Illustration -->
+        <svg class="planet" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <radialGradient id="g" cx="50%" cy="50%">
+              <stop offset="0%" stop-color="#ffd89b" />
+              <stop offset="100%" stop-color="#ff8c8c" />
+            </radialGradient>
+          </defs>
+          <circle cx="100" cy="100" r="60" fill="url(#g)" />
+          <ellipse
+            cx="100"
+            cy="110"
+            rx="90"
+            ry="18"
+            fill="rgba(255,255,255,0.15)"
+          />
+        </svg>
+      </div>
+    </header>
+
+    <!-- Features -->
+    <section id="features" class="section pad">
+      <div class="container narrow">
+        <h2 class="h2">Why AstroPets?</h2>
+        <p class="lead">
+          Purposeful comfort, real companionship, and playful intelligence —
+          wherever you are.
+        </p>
+        <div class="grid features-grid">
+          <article class="card">
+            <h3>🐕 Emotional Co-Pilot</h3>
+            <p>
+              Understands mood & routines. Keeps morale high on long missions.
+            </p>
+          </article>
+          <article class="card">
+            <h3>🧠 Adaptive Intelligence</h3>
+            <p>Personalized behavior that evolves with every interaction.</p>
+          </article>
+          <article class="card">
+            <h3>🌌 Space-Ready Design</h3>
+            <p>Zero-G safe, low-power, and built for harsh environments.</p>
+          </article>
+        </div>
+        <div class="center">
+          <button class="btn primary" data-scroll="#story">
+            See the Story
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section id="story" class="section pad alt">
+      <div class="container split">
+        <div class="copy">
+          <h2 class="h2">A story worth telling</h2>
+          <p>
+            Silence of space can be heavy. AstroPets began as a simple idea:
+            what if we could carry warmth and wit on every voyage? Our AI pets
+            learn the rhythms of your days, play when you need play, and listen
+            when you need quiet.
+          </p>
+          <p class="muted">
+            The goal isn’t motion for motion’s sake — it’s guidance. Every
+            animation here nudges you to the next moment of the story.
+          </p>
+          <button class="btn ghost" data-scroll="#join">
+            Adopt Your AstroPet
+          </button>
+        </div>
+        <div class="viz">
+          <div class="orb orb-a"></div>
+          <div class="orb orb-b"></div>
+          <div class="orb orb-c"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Join -->
+    <section id="join" class="section pad">
+      <div class="container narrow">
+        <h2 class="h2">Ready to launch?</h2>
+        <p class="lead">
+          Join the early access program and help shape the next chapter.
+        </p>
+        <form
+          class="join-form"
+          onsubmit="event.preventDefault(); alert('Signed up! 🚀');"
+        >
+          <input class="input" type="text" placeholder="Your name" required />
+          <input
+            class="input"
+            type="email"
+            placeholder="Email address"
+            required
+          />
+          <button class="btn primary" type="submit">Sign Up</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Login (target of navbar login) -->
+    <section id="login" class="section pad alt">
+      <div class="container narrow">
+        <h2 class="h2">Login</h2>
+        <form
+          class="join-form"
+          onsubmit="event.preventDefault(); alert('Logged in! ✅');"
+        >
+          <input
+            class="input"
+            type="email"
+            placeholder="Email address"
+            required
+          />
+          <input
+            class="input"
+            type="password"
+            placeholder="Password"
+            required
+          />
+          <button class="btn ghost" type="submit">Login</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container thin">
+        <p>AstroPets © 2025 • Built for Techfest Task-2 (GSAP)</p>
+      </div>
+    </footer>
+  </body>
+</html>
